@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Stock - BloodBridge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f6f9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .navbar-brand { font-weight: 800; letter-spacing: -0.5px; }
+    .form-card { border: none; border-radius: 16px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-danger shadow-sm py-3">
+    <div class="container">
+      <a class="navbar-brand fs-4 d-flex align-items-center gap-2" href="/">
+        <i class="bi bi-droplet-fill"></i> BloodBridge
+      </a>
+      <a href="/" class="btn btn-outline-light btn-sm fw-semibold">
+        <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+      </a>
+    </div>
+  </nav>
+
+  <div class="container py-5" style="max-width: 520px;">
+    <div class="card form-card shadow-sm p-4">
+      <h4 class="fw-bold text-danger mb-1"><i class="bi bi-box-seam me-2"></i>Update Blood Stock</h4>
+      <p class="text-muted small mb-4">Add or update available units in DynamoDB.</p>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Blood Bank Name / ID</label>
+          <input type="text" name="bank_id" class="form-control" required placeholder="e.g. CityBloodBank">
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">City</label>
+          <input type="text" name="city" class="form-control" required placeholder="e.g. Tirupati">
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Blood Group</label>
+          <select name="blood_group" class="form-select">
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Available Units</label>
+          <input type="number" name="units" class="form-control" min="0" required placeholder="e.g. 10">
+        </div>
+        <button type="submit" class="btn btn-danger w-100 fw-bold py-2">
+          <i class="bi bi-cloud-upload me-1"></i> Save to DynamoDB
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
