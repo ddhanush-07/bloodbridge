@@ -17,3 +17,12 @@ BloodBridge is a cloud-hosted blood bank inventory and emergency request managem
 - Real-time IST timestamps (`created_at`)
 - Session-authenticated Admin routes (`/admin`, Fulfill, Delete)
 - Automated critical-urgency alerts via Amazon SNS
+
+
+## 📸 Project Screenshots
+
+### Home Page
+![Home Page](home-page.png)
+
+### Dashboard
+![Dashboard](dashboard.png)
